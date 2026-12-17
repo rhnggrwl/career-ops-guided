@@ -54,12 +54,39 @@ The starter workspace uses three fictional companies on reserved `.example`
 domains. `plan` checks the inputs offline without fetching jobs, creating a
 shortlist or publishing leads.
 
+## Add your resume and choose what to search for
+
+Open these files in your editor. They live in your private workspace, outside
+the Git checkout:
+
+| What to enter | Where it goes |
+|---|---|
+| Companies you want to work for | `$CAREER_OPS_HOME/data/ingest-v1/input/universe.tsv`. Replace the fictional rows with one employer per row. Keep the tab-separated header; company name alone is enough, and an official careers URL helps. |
+| Job titles and locations | `$CAREER_OPS_HOME/data/portals.yml`. Replace the hardware keywords in `title_filter.positive`, remove any `title_filter.negative` entries that exclude jobs you want, and edit `location_filter` for your target US markets. |
+| Your resume | `$CAREER_OPS_HOME/data/cv.md`. Paste the text from your resume into this Markdown file, including experience, education, and skills. Keep the original PDF separately; dropping a PDF into the workspace does not import it. |
+| Your details and career goals | `$CAREER_OPS_HOME/data/config/profile.yml`. Start from the upstream template and replace its example contact details and `target_roles` with yours. Remove example answers you don't want to provide. |
+
+To create the profile from the template without overwriting an existing one:
+
+```sh
+mkdir -p "$CAREER_OPS_HOME/data/config"
+if [ ! -e "$CAREER_OPS_HOME/data/config/profile.yml" ]; then
+  cp career-ops/config/profile.example.yml "$CAREER_OPS_HOME/data/config/profile.yml"
+fi
+```
+
+For a real estate or finance search, try titles like `Acquisitions Analyst`,
+`Asset Management Analyst`, `Underwriter`, or `Financial Analyst` in
+`title_filter.positive`. Set `domain_filter: []` to remove the starter
+hardware board gate. With a nonempty `domain_filter`, only Greenhouse currently
+supplies verified native board-gate evidence; other native results may be held.
+See the [input guide](examples/handoff/README.md) for the full file format.
+
+The scanner uses the company list and `portals.yml`. Your resume and profile
+are for evaluation and assisted Apply; adding them does not change which job
+boards are searched. Run `plan` again after changing your search files.
+
 ## Run a scan and review leads (opt-in)
-
-Edit the private inputs created by `setup`:
-
-- `$CAREER_OPS_HOME/data/ingest-v1/input/universe.tsv` — companies to discover
-- `$CAREER_OPS_HOME/data/portals.yml` — title, location and domain preferences
 
 A confirmed scan can send company names and search terms to external
 services, even with fictional inputs. When you're ready to collect listings:
