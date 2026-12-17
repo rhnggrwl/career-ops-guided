@@ -1062,6 +1062,9 @@ async function runWorker(specPath) {
       const ctx = workerContext(spec, unit);
       let out;
       if (unit.kind === 'native' || unit.kind === 'feed') {
+        // The stock scanner reports its process-local day. Match the
+        // coordinator's collection day even on hosts that default to UTC.
+        ctx.env = { TZ: spec.config.timezone };
         out = await (hooks?.collectNative ?? collectNative)(ctx, unit);
       } else if (unit.kind === 'extra') {
         out = await (hooks?.collectExtra ?? collectExtra)(ctx, unit);
@@ -1108,7 +1111,7 @@ async function collectUnits(options, env, dataRoot, runDir, units, attempt) {
     v: 1,
     runId: options.runId,
     date: options.date,
-    collectionDay: localDay(options.now),
+    collectionDay: localDay(options.now, options.config.timezone),
     pinnedWindowStart: options.pinnedWindowStart ?? null,
     mode: options.mode,
     runDir,
