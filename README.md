@@ -26,6 +26,10 @@ shortlist → prepare an application yourself.
 
 ## Quickstart
 
+Using an AI coding assistant? Open it in the clone and say:
+**“Read `AGENTS.md` and set up Career Ops for me. Stop after the offline preview.”**
+See the [agent setup guide](AGENTS.md).
+
 Run these commands from this directory. `CAREER_OPS_HOME` is your private home
 and must be outside this tree. It defaults to `$XDG_DATA_HOME/career-ops` or
 `~/.local/share/career-ops`.
