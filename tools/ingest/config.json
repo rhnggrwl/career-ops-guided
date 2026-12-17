@@ -1,0 +1,89 @@
+{
+  "configVersion": 1,
+  "timezone": "America/Los_Angeles",
+  "schedule": {
+    "timerEnabled": false,
+    "wallBudgetMinutes": { "daily": 60, "weekly": 90, "monthly": 180 },
+    "drainReserveMinutes": 5
+  },
+  "native": {
+    "maxWorkers": 4,
+    "shards": { "workday": 2, "icims": 2, "bamboohr": 2 },
+    "lookbackDays": { "daily": 25, "weekly": 25, "monthly": 25 },
+    "incremental": {
+      "enabled": false,
+      "overlapHours": 48,
+      "maxCatchupDays": 90,
+      "sources": []
+    },
+    "includeUndated": true,
+    "groups": {
+      "daily": ["greenhouse", "lever", "ashby", "workday", "icims", "workable"],
+      "weekly": ["bamboohr", "join", "paylocity"],
+      "monthlyDirectories": ["greenhouse", "lever", "ashby", "workday", "icims", "bamboohr", "join", "paylocity"],
+      "monthlyFeeds": ["workable"]
+    },
+    "upstreamConcurrency": {
+      "mode": "per-source",
+      "onMissingOverride": "serialize"
+    }
+  },
+  "discovery": {
+    "concurrency": 4,
+    "perDomainConcurrency": 1,
+    "domainStartSpacingMs": 1000,
+    "weeklyRequestBudget": 2500
+  },
+  "gap": {
+    "queries": 12,
+    "rowsPerQuery": 100,
+    "pagesPerQuery": 1,
+    "maxAttempts": 48
+  },
+  "extra": {
+    "maxConcurrentChildren": 1,
+    "defaultTimeoutSeconds": 240,
+    "providerTimeoutSeconds": {
+      "oracle": 600,
+      "successfactors": 480,
+      "taleo": 300,
+      "smartrecruiters": 420
+    },
+    "separateNetworkPhase": true,
+    "staleBoardCooldown": {
+      "statusCodes": [404, 410],
+      "cooldownDays": 30,
+      "timeoutCooldownDays": 3
+    }
+  },
+  "paylocity": {
+    "minDispatchSpacingMs": 400
+  },
+  "judgement": {
+    "maxMisses": 50,
+    "concurrency": 1,
+    "marginalApiUsd": 0
+  },
+  "identity": {
+    "aliases": { "TI": "Texas Instruments" },
+    "genericTitleTokens": [
+      "intern",
+      "internship",
+      "engineer",
+      "engineering",
+      "summer",
+      "spring",
+      "fall",
+      "co",
+      "op",
+      "the",
+      "of",
+      "and"
+    ]
+  },
+  "portals": {
+    "allowUsPlusNonUs": true,
+    "allowNonUsOnly": false,
+    "allowUnknownGeography": false
+  }
+}

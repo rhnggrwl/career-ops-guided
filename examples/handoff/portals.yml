@@ -1,0 +1,45 @@
+# Synthetic portal preferences for the release example kit.
+#
+# This file is not anyone's live portals.yml. It uses fictional targets and
+# the documented upstream shape so `career-ops/lib/yaml-document.mjs` can load
+# it unchanged. Copy it to <data root>/portals.yml and edit the keyword lists.
+#
+# These settings change retrieval and display preferences only. The coordinator
+# still enforces positive US evidence and its fixed eligibility rules.
+
+scan_history:
+  recheck_after_days: 30
+
+max_posting_age_days: 120
+
+title_filter:
+  positive:
+    - "Hardware"
+    - "Electrical"
+    - "Analog"
+    - "Verification"
+    - "Firmware"
+  negative:
+    - "Senior"
+    - "Manager"
+    - "Director"
+
+location_filter:
+  always_allow:
+    - "United States"
+    - "Remote"
+  allow:
+    - "Austin"
+    - "Portland"
+  block:
+    - "Toronto"
+    - "Vancouver"
+    - "India"
+    - "United Kingdom"
+
+domain_filter:
+  - hardware
+  - electrical
+  - analog
+  - verification
+  - firmware

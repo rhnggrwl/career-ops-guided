@@ -1,0 +1,13 @@
+{
+  "commit": "22a615dd3907d924bbb2995dbe76f64056a73f2e",
+  "remote": "https://github.com/career-ops-hq/career-ops.git",
+  "mode": "materialized-tracked-source",
+  "source": "git archive 22a615dd3907d924bbb2995dbe76f64056a73f2e",
+  "node": {
+    "declared": "^22.13.0 || >=23.4.0",
+    "effective": ">=22.19.0",
+    "source": "undici 8.14.1 (dependency range ^8.13.1) declares node >=22.19.0"
+  },
+  "install": "npm install --prefix career-ops",
+  "lockfile": "not distributed by the pin"
+}
